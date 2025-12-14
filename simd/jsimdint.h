@@ -113,6 +113,9 @@ DEFINE_SIMD_EXTRGB_COLOR_CONVERTERS(gray, neon)
 DEFINE_SIMD_EXTRGB_COLOR_CONVERTERS(ycc, altivec)
 DEFINE_SIMD_EXTRGB_COLOR_CONVERTERS(gray, altivec)
 
+DEFINE_SIMD_EXTRGB_COLOR_CONVERTERS(ycc, rvv)
+DEFINE_SIMD_EXTRGB_COLOR_CONVERTERS(gray, rvv)
+
 EXTERN(void) jsimd_extrgb_ycc_convert_dspr2
   (JDIMENSION img_width, JSAMPARRAY input_buf, JSAMPIMAGE output_buf,
    JDIMENSION output_row, int num_rows);
@@ -235,6 +238,9 @@ DEFINE_SIMD_EXTRGB_COLOR_DECONVERTERS(neon)
 
 DEFINE_SIMD_EXTRGB_COLOR_DECONVERTERS(altivec)
 
+
+DEFINE_SIMD_EXTRGB_COLOR_DECONVERTERS(rvv)
+
 EXTERN(void) jsimd_ycc_extrgb_convert_dspr2
   (JDIMENSION out_width, JSAMPIMAGE input_buf, JDIMENSION input_row,
    JSAMPARRAY output_buf, int num_rows);
@@ -301,6 +307,13 @@ EXTERN(void) jsimd_h2v2_downsample_altivec
   (JDIMENSION image_width, int max_v_samp_factor, JDIMENSION v_samp_factor,
    JDIMENSION width_in_blocks, JSAMPARRAY input_data, JSAMPARRAY output_data);
 
+EXTERN(void) jsimd_h2v1_downsample_rvv
+  (JDIMENSION image_width, int max_v_samp_factor, JDIMENSION v_samp_factor,
+   JDIMENSION width_in_blocks, JSAMPARRAY input_data, JSAMPARRAY output_data);
+EXTERN(void) jsimd_h2v2_downsample_rvv
+  (JDIMENSION image_width, int max_v_samp_factor, JDIMENSION v_samp_factor,
+   JDIMENSION width_in_blocks, JSAMPARRAY input_data, JSAMPARRAY output_data);
+
 EXTERN(void) jsimd_h2v1_downsample_dspr2
   (JDIMENSION image_width, int max_v_samp_factor, JDIMENSION v_samp_factor,
    JDIMENSION width_in_blocks, JSAMPARRAY input_data, JSAMPARRAY output_data);
@@ -358,6 +371,13 @@ EXTERN(void) jsimd_h2v2_upsample_altivec
   (int max_v_samp_factor, JDIMENSION output_width, JSAMPARRAY input_data,
    JSAMPARRAY *output_data_ptr);
 
+EXTERN(void) jsimd_h2v1_upsample_rvv
+  (int max_v_samp_factor, JDIMENSION output_width, JSAMPARRAY input_data,
+   JSAMPARRAY *output_data_ptr);
+EXTERN(void) jsimd_h2v2_upsample_rvv
+  (int max_v_samp_factor, JDIMENSION output_width, JSAMPARRAY input_data,
+   JSAMPARRAY *output_data_ptr);
+
 EXTERN(void) jsimd_h2v1_upsample_dspr2
   (int max_v_samp_factor, JDIMENSION output_width, JSAMPARRAY input_data,
    JSAMPARRAY *output_data_ptr);
@@ -409,6 +429,13 @@ EXTERN(void) jsimd_h2v1_fancy_upsample_altivec
   (int max_v_samp_factor, JDIMENSION downsampled_width, JSAMPARRAY input_data,
    JSAMPARRAY *output_data_ptr);
 EXTERN(void) jsimd_h2v2_fancy_upsample_altivec
+  (int max_v_samp_factor, JDIMENSION downsampled_width, JSAMPARRAY input_data,
+   JSAMPARRAY *output_data_ptr);
+
+EXTERN(void) jsimd_h2v1_fancy_upsample_rvv
+  (int max_v_samp_factor, JDIMENSION downsampled_width, JSAMPARRAY input_data,
+   JSAMPARRAY *output_data_ptr);
+EXTERN(void) jsimd_h2v2_fancy_upsample_rvv
   (int max_v_samp_factor, JDIMENSION downsampled_width, JSAMPARRAY input_data,
    JSAMPARRAY *output_data_ptr);
 
@@ -505,6 +532,9 @@ DEFINE_SIMD_EXTRGB_MERGED_UPSAMPLERS(h2v2, neon)
 DEFINE_SIMD_EXTRGB_MERGED_UPSAMPLERS(h2v1, altivec)
 DEFINE_SIMD_EXTRGB_MERGED_UPSAMPLERS(h2v2, altivec)
 
+DEFINE_SIMD_EXTRGB_MERGED_UPSAMPLERS(h2v1, rvv)
+DEFINE_SIMD_EXTRGB_MERGED_UPSAMPLERS(h2v2, rvv)
+
 EXTERN(void) jsimd_h2v1_extrgb_merged_upsample_dspr2
   (JDIMENSION output_width, JSAMPIMAGE input_buf,
    JDIMENSION in_row_group_ctr, JSAMPARRAY output_buf, JSAMPLE *range);
@@ -564,6 +594,9 @@ EXTERN(void) jsimd_convsamp_neon
 EXTERN(void) jsimd_convsamp_altivec
   (JSAMPARRAY sample_data, JDIMENSION start_col, DCTELEM *workspace);
 
+EXTERN(void) jsimd_convsamp_rvv
+  (JSAMPARRAY sample_data, JDIMENSION start_col, DCTELEM *workspace);
+
 EXTERN(void) jsimd_convsamp_dspr2
   (JSAMPARRAY sample_data, JDIMENSION start_col, DCTELEM *workspace);
 
@@ -602,6 +635,9 @@ EXTERN(void) jsimd_fdct_ifast_neon(DCTELEM *data);
 EXTERN(void) jsimd_fdct_islow_altivec(DCTELEM *data);
 EXTERN(void) jsimd_fdct_ifast_altivec(DCTELEM *data);
 
+EXTERN(void) jsimd_fdct_islow_rvv(DCTELEM *data);
+EXTERN(void) jsimd_fdct_ifast_rvv(DCTELEM *data);
+
 EXTERN(void) jsimd_fdct_islow_dspr2(DCTELEM *data);
 EXTERN(void) jsimd_fdct_ifast_dspr2(DCTELEM *data);
 
@@ -632,6 +668,9 @@ EXTERN(void) jsimd_quantize_neon
   (JCOEFPTR coef_block, DCTELEM *divisors, DCTELEM *workspace);
 
 EXTERN(void) jsimd_quantize_altivec
+  (JCOEFPTR coef_block, DCTELEM *divisors, DCTELEM *workspace);
+
+EXTERN(void) jsimd_quantize_rvv
   (JCOEFPTR coef_block, DCTELEM *divisors, DCTELEM *workspace);
 
 EXTERN(void) jsimd_quantize_dspr2
@@ -703,6 +742,13 @@ EXTERN(void) jsimd_idct_islow_altivec
   (void *dct_table, JCOEFPTR coef_block, JSAMPARRAY output_buf,
    JDIMENSION output_col);
 EXTERN(void) jsimd_idct_ifast_altivec
+  (void *dct_table, JCOEFPTR coef_block, JSAMPARRAY output_buf,
+   JDIMENSION output_col);
+
+EXTERN(void) jsimd_idct_islow_rvv
+  (void *dct_table, JCOEFPTR coef_block, JSAMPARRAY output_buf,
+   JDIMENSION output_col);
+EXTERN(void) jsimd_idct_ifast_rvv
   (void *dct_table, JCOEFPTR coef_block, JSAMPARRAY output_buf,
    JDIMENSION output_col);
 
